@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Observatorio Competitivo Hotelero</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><span>OV</span><div><h1>Observatorio</h1><p>Benchmark vivo</p></div></div>
+    <nav>
+      <a href="#general">General competencia</a>
+      <a href="#marca">Dashboard por marca</a>
+      <a href="#impacto">Mayor impacto</a>
+      <a href="#calendario">Calendario semanal</a>
+      <a href="#mapa">Mapa competitivo</a>
+      <a href="admin.html" class="admin-link">Panel admin</a>
+    </nav>
+  </aside>
+
+  <main>
+    <section class="hero" id="general">
+      <div>
+        <p class="eyebrow">Inteligencia competitiva hotelera</p>
+        <h2>Dashboard general de competencia</h2>
+        <p>Incluye únicamente Hilton, Wyndham y Sheraton. Oro Verde se analiza separado como marca propia.</p>
+      </div>
+      <div class="hero-card"><span>Lectura clave</span><strong id="leaderBrand">—</strong><p id="leaderText">Calculando...</p></div>
+    </section>
+
+    <section class="kpi-grid">
+      <article><span>Total contenidos competencia</span><strong id="kpiTotal">0</strong></article>
+      <article><span>Views acumulados</span><strong id="kpiViews">0</strong></article>
+      <article><span>Categoría más usada</span><strong id="kpiCategory">—</strong></article>
+      <article><span>Formato dominante</span><strong id="kpiFormat">—</strong></article>
+    </section>
+
+    <section class="grid-2">
+      <article class="panel"><div class="section-title"><h3>Frecuencia de publicación mensual</h3><p>Volumen de contenidos por marca y mes.</p></div><canvas id="frequencyChart"></canvas></article>
+      <article class="panel"><div class="section-title"><h3>Alcance por marca</h3><p>Views visibles acumulados. No asume pauta ni orgánico.</p></div><canvas id="viewsChart"></canvas></article>
+    </section>
+
+    <section class="panel" id="marca">
+      <div class="section-title"><div><h3>Dashboard individual por marca</h3><p>Misma lógica del dashboard general, aplicada a una sola marca.</p></div>
+        <select id="brandSelect"><option>Hilton</option><option>Wyndham</option><option>Sheraton</option><option>Oro Verde</option></select>
+      </div>
+      <div class="kpi-grid small">
+        <article><span>Total contenidos</span><strong id="bTotal">0</strong></article>
+        <article><span>Views acumulados</span><strong id="bViews">0</strong></article>
+        <article><span>Categoría dominante</span><strong id="bCategory">—</strong></article>
+        <article><span>Formato dominante</span><strong id="bFormat">—</strong></article>
+      </div>
+      <div class="grid-2">
+        <div><canvas id="brandCategoryChart"></canvas></div>
+        <div><canvas id="brandImpactChart"></canvas></div>
+      </div>
+      <div class="brand-summary" id="brandSummary"></div>
+    </section>
+
+    <section class="panel" id="impacto">
+      <div class="section-title"><h3>Contenidos con mayor impacto</h3><p>Ranking por score: views + likes + comentarios + reposts + compartidos + guardados.</p></div>
+      <div class="table-wrap"><table><thead><tr><th>Marca</th><th>Contenido</th><th>Formato</th><th>Views</th><th>Likes</th><th>Compartidos</th><th>Guardados</th><th>Score</th></tr></thead><tbody id="impactTable"></tbody></table></div>
+    </section>
+
+    <section class="panel" id="calendario">
+      <div class="section-title"><h3>Calendario semanal de publicación</h3><p>Publicaciones por día de la semana. Ayuda a detectar patrones de constancia.</p></div>
+      <div id="weekdayTable" class="weekday-table"></div>
+    </section>
+
+    <section class="panel" id="mapa">
+      <div class="section-title"><h3>Mapa de posicionamiento competitivo</h3><p>Este apartado es interpretación estratégica, no cálculo automático.</p></div>
+      <div class="position-map">
+        <span class="axis top">Alto alcance y rendimiento</span><span class="axis bottom">Bajo alcance y rendimiento</span><span class="axis left">Contenido promocional</span><span class="axis right">Contenido experiencial</span>
+        <div class="line-v"></div><div class="line-h"></div>
+        <div class="dot hilton" style="left:63%;bottom:87%">Hilton</div><div class="dot wyndham" style="left:82%;bottom:72%">Wyndham</div><div class="dot sheraton" style="left:32%;bottom:33%">Sheraton</div><div class="dot oro" style="left:75%;bottom:82%">Oro Verde</div>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="script.js"></script>
+</body>
+</html>
